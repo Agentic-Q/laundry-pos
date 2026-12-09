@@ -4,6 +4,14 @@ A Laravel web app for running a laundry store: cashier checkout, order tracking,
 
 ![Laravel](https://img.shields.io/badge/Laravel-12-red) ![PHP](https://img.shields.io/badge/PHP-8.3-blue) ![SQLite](https://img.shields.io/badge/DB-SQLite-lightgrey)
 
+## Preview
+
+![Dashboard](preview/dashboard.png)
+
+![Cashier / POS](preview/pos.png)
+
+More screenshots in the `preview/` folder: orders list, order detail, services and printable receipt.
+
 ## Features
 
 - **Dashboard** — today's orders & revenue, orders by status, recent orders

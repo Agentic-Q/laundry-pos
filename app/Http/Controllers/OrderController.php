@@ -54,13 +54,15 @@ class OrderController extends Controller
             'amount' => ['required', 'numeric', 'min:100'],
             'method' => ['required', 'in:cash,qris,transfer'],
         ]);
+        // Never record more than the outstanding balance; the rest is change.
+        $recorded = min((float) $data['amount'], $order->balance);
         $order->payments()->create([
-            'amount' => $data['amount'],
+            'amount' => $recorded,
             'method' => $data['method'],
             'paid_at' => now(),
         ]);
 
-        return back()->with('success', 'Pembayaran Rp '.number_format($data['amount'], 0, ',', '.').' dicatat.');
+        return back()->with('success', 'Pembayaran Rp '.number_format($recorded, 0, ',', '.').' dicatat.');
     }
 
     public function receipt(Order $order): View

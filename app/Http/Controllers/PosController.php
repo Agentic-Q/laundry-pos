@@ -78,8 +78,10 @@ class PosController extends Controller
 
             $amountPaid = (float) ($data['amount_paid'] ?? 0);
             if ($amountPaid > 0) {
+                // Record only what the order actually costs; anything above
+                // the total is change handed back to the customer.
                 $order->payments()->create([
-                    'amount' => $amountPaid,
+                    'amount' => min($amountPaid, $order->load('items')->total),
                     'method' => $data['payment_method'] ?? 'cash',
                     'paid_at' => now(),
                 ]);
